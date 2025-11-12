@@ -46,7 +46,7 @@ python main.py
 
 ## רישיון
 
-MIT
+MIT [LICENSE](LICENSE)
 
 ---
 [English Version](README.en.md)
