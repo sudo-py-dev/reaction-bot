@@ -7,7 +7,8 @@
         "commands": {
             "start": "הפעלת הבוט",
             "help": "תפריט עזרה",
-            "lang": "שינוי שפה"
+            "lang": "שינוי שפה",
+            "ריגשונים": "עדכון רשימת ריאקשנים"
         },
         "help": "🆘 <b>תפריט עזרה</b>\n{}",
         "bot_not_admin": "🚫 הבוט אינו מנהל בצ׳אט זה\n אם אתה חושב שזו טעות שנה לבוט את אחד ההרשאות",
@@ -49,8 +50,9 @@
         "unbanid_chat_not_banned": "❌ הקבוצה כבר שוחררה",
         "unbanid_user_not_banned": "❌ המשתמש כבר שוחרר",
         "reactions_set": "✅ <b>עודכן רשימת ריאקשנים</b>",
-        "reactions_not_updated": "ניתן לעדכן רשימת ריאקשנים רק פעם אחת ב-1 שעה",
-        "reactions_not_found": "לא נמצאו ריאקשנים לעדכון"
+        "reactions_not_updated": "ניתן לעדכן רשימת ריאקשנים רק פעם אחת בשעה",
+        "reactions_not_found": "לא נמצאו ריאקשנים לעדכון",
+        "something_went_wrong": "התרחשה תקלה אנא נסה שוב מאוחר יותר"
     },
 
     "en": {
@@ -61,7 +63,8 @@
         "commands": {
             "start": "Start the bot",
             "help": "Show help menu",
-            "lang": "Change language"
+            "lang": "Change language",
+            "reactions": "Update reactions list"
         },
         "help": "🆘 <b>Help Menu</b>\n{}",
         "bot_not_admin": "🚫 The bot is not an admin in this chat",
@@ -103,7 +106,8 @@
         "unbanid_user_not_banned": "❌ The user is already banned",
         "reactions_set": "✅ <b>Updated reactions list</b>",
         "reactions_not_updated": "You can update the reactions list only once every hour",
-        "reactions_not_found": "No reactions found"
+        "reactions_not_found": "No reactions found",
+        "something_went_wrong": "Something went wrong. Please try again later."
     },
 
     "fr": {
@@ -114,7 +118,8 @@
         "commands": {
             "start": "Démarrer le bot",
             "help": "Afficher le menu d’aide",
-            "lang": "Changer la langue"
+            "lang": "Changer la langue",
+            "reactions": "Mettre à jour la liste des réactions"
         },
         "help": "🆘 <b>Menu d’aide</b>\n{}",
         "bot_not_admin": "🚫 Le bot n’est pas un admin dans ce chat",
@@ -157,6 +162,7 @@
         "unbanid_user_not_banned": "❌ L'utilisateur est déjà débanni",
         "reactions_set": "✅ <b>Les réactions ont été mises à jour</b>",
         "reactions_not_updated": "Vous pouvez mettre à jour la liste des réactions une seule fois par heure",
-        "reactions_not_found": "Aucune réaction trouvée"
+        "reactions_not_found": "Aucune réaction trouvée",
+        "something_went_wrong": "Une erreur est survenue. Veuillez réessayer plus tard."
     }
 }

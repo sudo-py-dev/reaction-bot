@@ -7,6 +7,7 @@ from pyrogram.types import Message
 from pyrogram.enums import ChatType
 from pyrogram.handlers import MessageHandler
 from pyrogram import filters
+from tools.logger import logger
 from tools.tools import with_language, is_admin_message, chat_settings
 from database import Chats
 from tools.times_util import has_time_passed_since
@@ -29,7 +30,7 @@ async def help_handler(_, message: Message, language: str):
 @is_admin_message()
 @with_language
 async def change_language_handler(_, message: Message, language: str):
-    if message.chat.type in [ChatType.GROUP, ChatType.SUPERGROUP]:
+    if message.chat.type in (ChatType.GROUP, ChatType.SUPERGROUP):
         parts = message.text.split(" ")
         supported_langs = ", ".join(Messages().languages())
         if len(parts) != 2:
@@ -56,6 +57,7 @@ async def change_language_handler(_, message: Message, language: str):
         )
 
 
+@is_admin_message()
 @chat_settings
 async def set_reactions_handler(
     client: Client, message: Message, settings: Dict[str, Any]
@@ -63,8 +65,13 @@ async def set_reactions_handler(
     language = settings.get("language")
     messages = Messages(language=language)
     chat_id = message.chat.id
-    if has_time_passed_since(settings.get("last_reactions_update"), seconds=10):
-        chat_object = await client.get_chat(chat_id)
+    if has_time_passed_since(settings.get("last_reactions_update"), hours=1):
+        try:
+            chat_object = await client.get_chat(chat_id)
+        except Exception as e:
+            await message.reply(messages.something_went_wrong)
+            await logger.error("Failed to get chat object %s", e)
+            return
         if chat_object.available_reactions:
             available_reactions = chat_object.available_reactions
             if available_reactions.all_are_enabled or available_reactions.reactions:
@@ -95,6 +102,7 @@ commands_handlers = [
         filters.command("lang") & (filters.private | filters.group),
     ),
     MessageHandler(
-        set_reactions_handler, filters.command("set_reactions") & filters.group
+        set_reactions_handler,
+        filters.command(["reactions", "ריגשונים"]) & filters.group,
     ),
 ]
